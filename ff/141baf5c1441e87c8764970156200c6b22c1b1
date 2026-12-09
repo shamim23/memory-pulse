@@ -1,0 +1,40 @@
+macos/Sources/SystemSampler.swift
+  h_405f56ce77a0ad 1-264
+"Memory Pulse.command"
+  h_405f56ce77a0ad 1-3
+.gitignore
+  h_405f56ce77a0ad 1-4
+static/styles.css
+  h_405f56ce77a0ad 1-230
+macos/Info.plist
+  h_405f56ce77a0ad 1-30
+macos/Sources/Views.swift
+  h_405f56ce77a0ad 1-618
+macos/Sources/MemoryStore.swift
+  h_405f56ce77a0ad 1-43
+static/dashboard.js
+  h_405f56ce77a0ad 1-229
+app.py
+  h_405f56ce77a0ad 1-452
+macos/Sources/AppDelegate.swift
+  h_405f56ce77a0ad 1-187
+macos/build.sh
+  h_405f56ce77a0ad 1-34
+macos/Sources/Models.swift
+  h_405f56ce77a0ad 1-138
+static/index.html
+  h_405f56ce77a0ad 1-169
+macos/Sources/FloatingPanel.swift
+  h_405f56ce77a0ad 1-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ff141baf5c1441e87c8764970156200c6b22c1b1",
+  "prompts": {},
+  "humans": {
+    "h_405f56ce77a0ad": {
+      "author": "shamim khaled <shamim@shamims-Laptop.local>"
+    }
+  }
+}
