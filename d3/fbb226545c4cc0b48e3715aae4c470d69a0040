@@ -1,0 +1,36 @@
+.github/ISSUE_TEMPLATE/beta-feedback.yml
+  h_d558d37b91051b 1-45
+LICENSE
+  h_d558d37b91051b 1-21
+README.md
+  h_d558d37b91051b 1-102
+docs/launch-kit.md
+  h_d558d37b91051b 1-76
+macos/Info.plist
+  h_d558d37b91051b 11-12,22,24
+macos/Sources/AppDelegate.swift
+  h_d558d37b91051b 5,9,13,19,56,62-69,78-85,90-93,102,112,129,159,181-184
+macos/Sources/MemoryStore.swift
+  h_d558d37b91051b 8-11,13-22,28-29,31-42,60-83,94-163
+macos/Sources/Models.swift
+  h_d558d37b91051b 139-161
+macos/Sources/NotificationController.swift
+  h_d558d37b91051b 1-31
+macos/Sources/ProductivityViews.swift
+  h_d558d37b91051b 1-284
+macos/Sources/Views.swift
+  h_d558d37b91051b 585-586,590-597
+macos/build.sh
+  h_d558d37b91051b 5-6,9-10,13-31,37-38,40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d3fbb226545c4cc0b48e3715aae4c470d69a0040",
+  "prompts": {},
+  "humans": {
+    "h_d558d37b91051b": {
+      "author": "shamim khaled <4284412+shamim23@users.noreply.github.com>"
+    }
+  }
+}
