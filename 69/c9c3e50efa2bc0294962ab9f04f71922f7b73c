@@ -1,0 +1,14 @@
+README.md
+  h_d558d37b91051b 55-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "69c9c3e50efa2bc0294962ab9f04f71922f7b73c",
+  "prompts": {},
+  "humans": {
+    "h_d558d37b91051b": {
+      "author": "shamim khaled <4284412+shamim23@users.noreply.github.com>"
+    }
+  }
+}
