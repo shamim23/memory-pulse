@@ -1,0 +1,45 @@
+name: Beta feedback
+description: Share how Memory Pulse works during your real workload
+title: "[Beta]: "
+labels: [beta-feedback]
+body:
+  - type: input
+    id: mac
+    attributes:
+      label: Mac and total RAM
+      placeholder: MacBook Air M2, 8 GB
+    validations:
+      required: true
+  - type: input
+    id: workload
+    attributes:
+      label: Typical workload
+      placeholder: Chrome, Cursor, Claude Code, Docker
+    validations:
+      required: true
+  - type: textarea
+    id: useful
+    attributes:
+      label: What was useful?
+      description: Did Memory Pulse help you identify something safe to close or change?
+    validations:
+      required: true
+  - type: textarea
+    id: friction
+    attributes:
+      label: What was noisy, confusing, or missing?
+  - type: dropdown
+    id: retained
+    attributes:
+      label: Would you keep it running after a week?
+      options:
+        - Yes
+        - No
+        - Not sure yet
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Anything else?
+      description: Please do not include private process arguments, file contents, or personal data.

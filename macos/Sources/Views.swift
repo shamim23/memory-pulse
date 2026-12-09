@@ -582,14 +582,19 @@ struct ExpandedDashboard: View {
             Picker("Dashboard section", selection: $selectedTab) {
                 Label("Overview", systemImage: "gauge.medium").tag("overview")
                 Label("Processes", systemImage: "list.bullet").tag("processes")
+                Label("Focus", systemImage: "scope").tag("focus")
+                Label("Patterns", systemImage: "chart.line.uptrend.xyaxis").tag("patterns")
             }
             .labelsHidden()
             .pickerStyle(.segmented)
-            .frame(width: 260)
-            if selectedTab == "overview" {
-                OverviewDashboard()
-            } else {
-                ProcessListView()
+            .frame(width: 470)
+            Group {
+                switch selectedTab {
+                case "processes": ProcessListView()
+                case "focus": FocusSessionView()
+                case "patterns": PatternsView()
+                default: OverviewDashboard()
+                }
             }
         }
         .padding(18)

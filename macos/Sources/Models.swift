@@ -136,3 +136,26 @@ struct HistoryPoint: Identifiable {
 
     var id: Date { timestamp }
 }
+
+struct FocusSession {
+    let startedAt: Date
+    let keptGroups: Set<String>
+}
+
+struct PressureEpisode: Identifiable, Codable {
+    let id: UUID
+    let startedAt: Date
+    var endedAt: Date?
+    var peakPressureLevel: Int32
+    var peakUsedPercent: Double
+    var peakSwapUsed: UInt64
+    var topGroupNames: [String]
+
+    var pressure: Pressure {
+        Pressure(rawValue: peakPressureLevel) ?? .unknown
+    }
+
+    var duration: TimeInterval {
+        (endedAt ?? Date()).timeIntervalSince(startedAt)
+    }
+}
