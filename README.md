@@ -52,6 +52,8 @@ Requires **macOS 13 or later**. Release builds contain both **Apple Silicon and 
 brew install --cask shamim23/memory-pulse/memory-pulse
 ```
 
+Homebrew 7 and later may ask you to review and trust this third-party tap. After reviewing [the cask](https://github.com/shamim23/homebrew-memory-pulse/blob/main/Casks/memory-pulse.rb), run `brew trust shamim23/memory-pulse`, then repeat the install command.
+
 ### DMG
 
 1. Download `Memory.Pulse.dmg` from the [latest release](https://github.com/shamim23/memory-pulse/releases/latest).
