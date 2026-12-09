@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Memory Pulse</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23131720'/%3E%3Cpath d='M9 34h11l5-15 10 29 7-21 4 7h9' fill='none' stroke='%237ce7b2' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><path d="M4 22h8l4-12 8 23 6-17 3 6h5"/></svg>
+        </div>
+        <div>
+          <h1>Memory Pulse</h1>
+          <p>This Mac <span>·</span> local only</p>
+        </div>
+      </div>
+      <div class="live-controls">
+        <div class="live-state"><span id="live-dot" class="live-dot"></span><span id="live-label">Connecting</span></div>
+        <span id="updated-at" class="updated-at">Waiting for a sample…</span>
+        <button id="pause-button" class="icon-button" type="button" aria-label="Pause updates" title="Pause updates">
+          <svg id="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section id="pressure-banner" class="pressure-banner loading" aria-live="polite">
+      <div class="pressure-icon" id="pressure-icon" aria-hidden="true">—</div>
+      <div class="pressure-copy">
+        <div class="eyebrow">System memory pressure</div>
+        <h2 id="pressure-title">Reading memory pressure…</h2>
+        <p id="pressure-description">Collecting live information from macOS.</p>
+      </div>
+      <div class="pressure-reading">
+        <strong id="free-percent">—</strong>
+        <span>memory free index</span>
+      </div>
+    </section>
+
+    <section class="metric-grid" aria-label="Memory summary">
+      <article class="metric-card">
+        <div class="metric-heading"><span>RAM in use</span><span class="metric-symbol mint">↗</span></div>
+        <strong id="ram-used">—</strong>
+        <div class="metric-footer"><span id="ram-total">of — total</span><span id="ram-percent">—</span></div>
+        <div class="mini-track"><span id="ram-track"></span></div>
+      </article>
+      <article class="metric-card">
+        <div class="metric-heading"><span>Available RAM</span><span class="metric-symbol blue">↗</span></div>
+        <strong id="ram-available">—</strong>
+        <div class="metric-footer"><span>Ready to be reclaimed</span></div>
+        <div class="mini-track blue-track"><span id="available-track"></span></div>
+      </article>
+      <article class="metric-card">
+        <div class="metric-heading"><span>Swap in use</span><span class="metric-symbol amber">↗</span></div>
+        <strong id="swap-used">—</strong>
+        <div class="metric-footer"><span id="swap-total">of — allocated</span><span id="swap-percent">—</span></div>
+        <div class="mini-track amber-track"><span id="swap-track"></span></div>
+      </article>
+      <article class="metric-card">
+        <div class="metric-heading"><span>Active processes</span><span class="metric-symbol violet">↗</span></div>
+        <strong id="process-count">—</strong>
+        <div class="metric-footer"><span id="browser-process-count">— browser processes</span></div>
+        <div class="process-dots" id="process-dots" aria-hidden="true"></div>
+      </article>
+    </section>
+
+    <section class="main-grid">
+      <article class="panel memory-panel">
+        <div class="panel-heading">
+          <div><div class="eyebrow">Physical memory</div><h3>RAM breakdown</h3></div>
+          <span class="subtle-badge" id="total-badge">— GB</span>
+        </div>
+        <div class="memory-layout">
+          <div class="gauge" id="memory-gauge">
+            <div class="gauge-inner">
+              <strong id="gauge-percent">—</strong>
+              <span>in use</span>
+            </div>
+          </div>
+          <div class="memory-legend">
+            <div><span class="legend-dot mint-bg"></span><span>Active</span><strong id="active-memory">—</strong></div>
+            <div><span class="legend-dot violet-bg"></span><span>Wired</span><strong id="wired-memory">—</strong></div>
+            <div><span class="legend-dot amber-bg"></span><span>Compressed</span><strong id="compressed-memory">—</strong></div>
+            <div><span class="legend-dot muted-bg"></span><span>Available</span><strong id="available-memory">—</strong></div>
+          </div>
+        </div>
+        <p class="panel-note">Active, wired, and compressed memory are shown separately. Available memory can be reclaimed when apps need it.</p>
+      </article>
+
+      <article class="panel history-panel">
+        <div class="panel-heading">
+          <div><div class="eyebrow">Since this tool started</div><h3>Memory usage history</h3></div>
+          <div class="chart-key"><span class="legend-dot mint-bg"></span>RAM used</div>
+        </div>
+        <div class="chart-wrap">
+          <div class="chart-y"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div>
+          <svg id="history-chart" viewBox="0 0 720 220" preserveAspectRatio="none" role="img" aria-label="RAM usage history">
+            <defs>
+              <linearGradient id="area-gradient" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#7ce7b2" stop-opacity=".28"/>
+                <stop offset="100%" stop-color="#7ce7b2" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <g class="chart-grid"><path d="M0 10H720M0 60H720M0 110H720M0 160H720M0 210H720"/></g>
+            <path id="history-area" class="history-area" d=""/>
+            <path id="history-line" class="history-line" d=""/>
+            <g id="pressure-points"></g>
+          </svg>
+        </div>
+        <div class="chart-footer"><span id="history-start">Waiting for data</span><span id="history-duration">Up to 60 minutes</span></div>
+      </article>
+    </section>
+
+    <section class="secondary-grid">
+      <article class="panel groups-panel">
+        <div class="panel-heading">
+          <div><div class="eyebrow">Related processes combined</div><h3>Largest memory groups</h3></div>
+        </div>
+        <div id="group-list" class="group-list"><div class="empty-state">Collecting process memory…</div></div>
+        <p class="panel-note">Chrome tabs and helpers are grouped with their browser. AI CLIs are grouped by tool.</p>
+      </article>
+      <article class="panel insights-panel">
+        <div class="panel-heading">
+          <div><div class="eyebrow">What to do next</div><h3>Signals, not just numbers</h3></div>
+        </div>
+        <div id="insights-list" class="insights-list"><div class="empty-state">Analyzing the first sample…</div></div>
+      </article>
+    </section>
+
+    <section class="panel processes-panel">
+      <div class="processes-header">
+        <div><div class="eyebrow">Resident memory by process</div><h3>What is using memory?</h3></div>
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+          <input id="process-search" type="search" placeholder="Find an app or PID" aria-label="Find an app or PID">
+        </label>
+      </div>
+      <div class="filter-row" role="group" aria-label="Filter processes">
+        <button class="filter active" data-filter="all" type="button">All <span id="filter-count-all">0</span></button>
+        <button class="filter" data-filter="browser" type="button">Browsers <span id="filter-count-browser">0</span></button>
+        <button class="filter" data-filter="ai" type="button">AI tools <span id="filter-count-ai">0</span></button>
+        <button class="filter" data-filter="development" type="button">Development <span id="filter-count-development">0</span></button>
+        <button class="filter" data-filter="terminal" type="button">Terminals <span id="filter-count-terminal">0</span></button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>App / process</th><th>Type</th><th>PID</th><th class="memory-column">Resident memory</th></tr></thead>
+          <tbody id="process-table"><tr><td colspan="4" class="empty-state">Collecting processes…</td></tr></tbody>
+        </table>
+      </div>
+      <div class="table-footer"><span id="process-showing">—</span><span>Sorted by memory, highest first</span></div>
+    </section>
+
+    <footer>
+      <p><strong>About these numbers:</strong> Resident memory (RSS) is approximate; shared pages can be counted in more than one process. Nothing leaves your Mac.</p>
+      <p>Memory Pulse <span>·</span> 127.0.0.1</p>
+    </footer>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>
